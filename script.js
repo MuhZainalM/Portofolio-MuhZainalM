@@ -1,0 +1,176 @@
+document.addEventListener("DOMContentLoaded", () => {
+  const navItems = document.querySelectorAll(".nav-item");
+  const navIndicator = document.getElementById("navIndicator");
+  const sections = document.querySelectorAll("header, section");
+  const portfolioSection = document.getElementById("portfolio");
+  const heroBg = document.getElementById("heroBg");
+  const heroTitle = document.getElementById("heroTitle");
+
+  // 1. Move Floating Navbar Indicator
+  function moveIndicator(index) {
+    const itemWidth = navItems[0].offsetWidth;
+    navIndicator.style.transform = `translateX(${index * itemWidth}px)`;
+    navItems.forEach((item, i) => {
+      item.classList.toggle("active", i === index);
+    });
+  }
+
+  navItems.forEach((item, index) => {
+    item.addEventListener("click", () => moveIndicator(index));
+  });
+
+  // 2. Scroll Spy, Parallax Hero, & Auto Dark-to-Light Theme Switch
+  window.addEventListener("scroll", () => {
+    const scrollY = window.scrollY;
+
+    // Hero Parallax Effect
+    if (scrollY < window.innerHeight) {
+      heroBg.style.transform = `translateY(${scrollY * 0.35}px) scale(1.05)`;
+      heroTitle.style.transform = `translateY(${scrollY * 0.2}px)`;
+      heroTitle.style.opacity = `${1 - scrollY / 650}`;
+    }
+
+    // Automatic Dark Mode -> Light Mode when entering Portfolio
+    const portfolioTop = portfolioSection.offsetTop - 220;
+    if (scrollY >= portfolioTop) {
+      document.body.classList.remove("dark-theme");
+      document.body.classList.add("light-theme");
+    } else {
+      document.body.classList.remove("light-theme");
+      document.body.classList.add("dark-theme");
+    }
+
+    // Update Active Navbar Pill
+    let currentIndex = 0;
+    sections.forEach((sec, idx) => {
+      const top = sec.offsetTop - 260;
+      if (scrollY >= top) {
+        currentIndex = idx;
+      }
+    });
+    moveIndicator(currentIndex);
+  });
+
+  // 3. Interactive X-Ray / Hover Effect on Profile Photo
+  const xrayCard = document.getElementById("xrayCard");
+  xrayCard.addEventListener("mousemove", (e) => {
+    const rect = xrayCard.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    xrayCard.style.setProperty("--mx", `${x}px`);
+    xrayCard.style.setProperty("--my", `${y}px`);
+  });
+
+  // 4. Portfolio Tabs & Interactive Folder Click
+  const pTabs = document.querySelectorAll(".p-tab");
+  const tabPanels = document.querySelectorAll(".tab-panel");
+  const folderCards = document.querySelectorAll(".folder-card");
+
+  function activatePortfolioTab(targetName) {
+    pTabs.forEach((tab) => {
+      tab.classList.toggle("active", tab.dataset.tab === targetName);
+    });
+    tabPanels.forEach((panel) => {
+      panel.classList.toggle("active", panel.id === `panel-${targetName}`);
+    });
+  }
+
+  pTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      activatePortfolioTab(tab.dataset.tab);
+    });
+  });
+
+  folderCards.forEach((folder) => {
+    folder.addEventListener("click", () => {
+      const target = folder.dataset.target;
+      activatePortfolioTab(target);
+      portfolioSection.scrollIntoView({ behavior: "smooth" });
+    });
+  });
+
+  // 5. Scroll Reveal Animation
+  const revealEls = document.querySelectorAll(".reveal");
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    },
+    { threshold: 0.15 }
+  );
+  revealEls.forEach((el) => observer.observe(el));
+
+  // 6. Contact Form Handler (Mailto / Confirmation)
+  const contactForm = document.getElementById("contactForm");
+  contactForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("senderName").value.trim();
+    const email = document.getElementById("senderEmail").value.trim();
+    const msg = document.getElementById("senderMsg").value.trim();
+
+    alert(`Terima kasih, ${name}! Pesanmu telah siap dikirim.`);
+    window.location.href = `mailto:zainal@example.com?subject=Portfolio Inquiry from ${encodeURIComponent(name)}&body=${encodeURIComponent(msg + "\n\nFrom: " + email)}`;
+    contactForm.reset();
+  });
+
+  // 7. Interactive Comment System (Saved in LocalStorage)
+  const commentForm = document.getElementById("commentForm");
+  const commentList = document.getElementById("commentList");
+  const commentCount = document.getElementById("commentCount");
+
+  const savedComments = JSON.parse(localStorage.getItem("zainal_portfolio_comments") || "[]");
+
+  function renderComment(name, text, date) {
+    const item = document.createElement("div");
+    item.className = "comment-item";
+    const initial = name.charAt(0).toUpperCase();
+    item.innerHTML = `
+      <div class="c-avatar">${initial}</div>
+      <div class="c-content">
+        <div class="c-head">
+          <strong>${escapeHTML(name)}</strong>
+          <span>${date}</span>
+        </div>
+        <p>${escapeHTML(text)}</p>
+      </div>
+    `;
+    commentList.prepend(item);
+    commentCount.textContent = commentList.children.length;
+  }
+
+  savedComments.forEach((c) => renderComment(c.name, c.text, c.date));
+
+  commentForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("commentName").value.trim();
+    const text = document.getElementById("commentText").value.trim();
+    if (!name || !text) return;
+
+    const date = new Date().toLocaleDateString("id-ID", { month: "short", year: "numeric" });
+    renderComment(name, text, date);
+
+    savedComments.push({ name, text, date });
+    localStorage.setItem("zainal_portfolio_comments", JSON.stringify(savedComments));
+    commentForm.reset();
+  });
+});
+
+// Helper & Modal Functions
+function escapeHTML(str) {
+  const div = document.createElement("div");
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+function openModal(title, desc) {
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalDesc").textContent = desc;
+  document.getElementById("detailModal").classList.add("show");
+}
+
+function closeModal() {
+  document.getElementById("detailModal").classList.remove("show");
+}

@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Zainal Muttaqin | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dark-theme">
+
+  <!-- FLOATING NAVBAR -->
+  <nav class="floating-nav" id="navbar">
+    <div class="nav-links">
+      <div class="nav-indicator" id="navIndicator">
+        <div class="mascot-head">
+          <span class="eye left"></span>
+          <span class="eye right"></span>
+        </div>
+      </div>
+      <a href="#home" class="nav-item active" data-index="0">Home</a>
+      <a href="#about" class="nav-item" data-index="1">About</a>
+      <a href="#portfolio" class="nav-item" data-index="2">Portfolio</a>
+      <a href="#contact" class="nav-item" data-index="3">Contact</a>
+    </div>
+  </nav>
+
+  <!-- 1. HERO SECTION -->
+  <header id="home" class="hero-section">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="hero-title" id="heroTitle">WELCOME TO MY<br><span>PORTFOLIO</span></h1>
+      <p class="hero-subtitle">Broadcasting • Live Production • Strategic Communication • Digital Media</p>
+    </div>
+    <div class="hero-foreground"></div>
+  </header>
+
+  <!-- 2. ABOUT SECTION -->
+  <section id="about" class="about-section topo-dark">
+    <div class="container">
+      <h2 class="section-watermark">About Me</h2>
+
+      <!-- Profile Hero Grid -->
+      <div class="about-grid">
+        <div class="about-left reveal">
+          <span class="badge-role">Communication &amp; Broadcast Specialist</span>
+          <h3 class="about-name">Hi, I'm <br><span>Muhammad Zainal Muttaqin</span></h3>
+          <a href="#contact" class="btn-primary"><i class="fa-solid fa-file-lines"></i> Request CV</a>
+        </div>
+
+        <!-- Interactive X-Ray / Alter-Ego Photo -->
+        <div class="about-center reveal">
+          <div class="xray-card" id="xrayCard">
+            <!-- Foto Utama (Jas Formal) -->
+            <img src="assets/foto-formal.png" alt="Muhammad Zainal Muttaqin" class="photo-base" />
+            <!-- Foto Lapisan Kedua (Behind The Scenes / Camera Operator) -->
+            <div class="photo-reveal" id="photoReveal">
+              <img src="assets/foto-bts.jpg" onerror="this.src='https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?auto=format&fit=crop&w=800&q=80'" alt="Broadcast Production Mode" />
+              <div class="reveal-tag"><i class="fa-solid fa-video"></i> ON-AIR / DIRECTOR MODE</div>
+            </div>
+          </div>
+          <p class="hover-hint"><i class="fa-solid fa-wand-magic-sparkles"></i> Arahkan kursor ke foto</p>
+        </div>
+
+        <div class="about-right reveal">
+          <p>
+            Lulusan <strong>Ilmu Komunikasi (S.I.Kom)</strong> Universitas Swadaya Gunung Jati dengan spesialisasi di bidang <strong>Broadcasting, Live Streaming Production, Manajemen Event, dan Komunikasi Digital</strong>.
+          </p>
+          <p>
+            Terbiasa menjembatani strategi komunikasi publik dengan eksekusi visual yang presisi—mulai dari penyutradaraan teknis (*live switching*), produksi konten kreatif, hingga tata kelola acara skala besar.
+          </p>
+          <a href="#portfolio" class="btn-primary"><i class="fa-solid fa-folder-open"></i> View Projects</a>
+        </div>
+      </div>
+
+      <!-- Education & Experience Timeline -->
+      <div class="timeline-grid">
+        <!-- Education -->
+        <div class="timeline-col reveal">
+          <h3 class="col-heading">Education</h3>
+          <div class="timeline-list">
+            <div class="timeline-item">
+              <div class="t-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+              <div class="t-body">
+                <div class="t-top">
+                  <h4>Universitas Swadaya Gunung Jati</h4>
+                  <span class="t-year">Graduated</span>
+                </div>
+                <p class="t-role">S1 Ilmu Komunikasi (Communication Science)</p>
+                <span class="t-sub">FISIP UGJ • Cirebon</span>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="t-icon"><i class="fa-solid fa-award"></i></div>
+              <div class="t-body">
+                <div class="t-top">
+                  <h4>Riset &amp; Publikasi Akademik</h4>
+                  <span class="t-year">2026</span>
+                </div>
+                <p class="t-role">Autentisitas Videografi Freelance pada Konten Digital</p>
+                <span class="t-sub">Karya Ilmiah &amp; Kajian Media Digital</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Experience -->
+        <div class="timeline-col reveal">
+          <h3 class="col-heading">Experience</h3>
+          <div class="timeline-list">
+            <div class="timeline-item">
+              <div class="t-icon"><i class="fa-solid fa-tv"></i></div>
+              <div class="t-body">
+                <div class="t-top">
+                  <h4>UGJ-TV (Campus Broadcast)</h4>
+                  <span class="t-year">2.5 Years</span>
+                </div>
+                <p class="t-role">Head of Creative Division &amp; Camera Operator</p>
+                <span class="t-sub">Memimpin 9 kru kreatif, live switching, framing &amp; QC visual</span>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="t-icon"><i class="fa-solid fa-calendar-check"></i></div>
+              <div class="t-body">
+                <div class="t-top">
+                  <h4>Euphiverse Live Festival</h4>
+                  <span class="t-year">Event</span>
+                </div>
+                <p class="t-role">Event Logistics &amp; Guest Star Liaison</p>
+                <span class="t-sub">Manajemen rundown, transportasi, hospitality &amp; green room</span>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="t-icon"><i class="fa-solid fa-building-shield"></i></div>
+              <div class="t-body">
+                <div class="t-top">
+                  <h4>Perlindungan Hubungan Industrial</h4>
+                  <span class="t-year">Admin</span>
+                </div>
+                <p class="t-role">Data &amp; Industrial Relations Support</p>
+                <span class="t-sub">Kabupaten Kuningan • Klasifikasi &amp; pendataan BPJS Ketenagakerjaan</span>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="t-icon"><i class="fa-solid fa-clapperboard"></i></div>
+              <div class="t-body">
+                <div class="t-top">
+                  <h4>Studio Srikandi Jawa &amp; Freelance</h4>
+                  <span class="t-year">Present</span>
+                </div>
+                <p class="t-role">Media Producer &amp; Academic Editorial</p>
+                <span class="t-sub">Produksi konten digital, live event, &amp; penyuntingan naskah ilmiah</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Interactive Folders -->
+      <div class="folders-grid reveal">
+        <div class="folder-card" data-target="projects">
+          <div class="folder-tab"></div>
+          <div class="folder-docs">
+            <div class="doc-sheet s1"></div>
+            <div class="doc-sheet s2"></div>
+            <div class="doc-sheet s3"></div>
+          </div>
+          <div class="folder-front">
+            <div class="folder-info">
+              <span class="folder-count">6</span>
+              <span class="folder-label">Projects</span>
+            </div>
+            <span class="folder-dots">•••</span>
+          </div>
+        </div>
+
+        <div class="folder-card" data-target="certificates">
+          <div class="folder-tab"></div>
+          <div class="folder-docs">
+            <div class="doc-sheet s1"></div>
+            <div class="doc-sheet s2"></div>
+            <div class="doc-sheet s3"></div>
+          </div>
+          <div class="folder-front">
+            <div class="folder-info">
+              <span class="folder-count">6</span>
+              <span class="folder-label">Certificates</span>
+            </div>
+            <span class="folder-dots">•••</span>
+          </div>
+        </div>
+
+        <div class="folder-card" data-target="awards">
+          <div class="folder-tab"></div>
+          <div class="folder-docs">
+            <div class="doc-sheet s1"></div>
+            <div class="doc-sheet s2"></div>
+            <div class="doc-sheet s3"></div>
+          </div>
+          <div class="folder-front">
+            <div class="folder-info">
+              <span class="folder-count">4</span>
+              <span class="folder-label">Highlights</span>
+            </div>
+            <span class="folder-dots">•••</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PORTFOLIO SECTION (AUTO TRANSITION TO LIGHT MODE) -->
+  <section id="portfolio" class="portfolio-section topo-light">
+    <div class="container">
+      <h2 class="section-watermark light">Portfolio</h2>
+
+      <!-- Filter Tabs -->
+      <div class="portfolio-tabs">
+        <button class="p-tab active" data-tab="projects">
+          <i class="fa-solid fa-code-branch"></i>
+          <span>Projects</span>
+        </button>
+        <button class="p-tab" data-tab="certificates">
+          <i class="fa-solid fa-certificate"></i>
+          <span>Certificates</span>
+        </button>
+        <button class="p-tab" data-tab="awards">
+          <i class="fa-solid fa-trophy"></i>
+          <span>Highlights</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: PROJECTS -->
+      <div class="tab-panel active" id="panel-projects">
+        <div class="cards-grid">
+          <article class="work-card">
+            <div class="card-thumb">
+              <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80" alt="Multi-Cam Live Production" />
+            </div>
+            <div class="card-body">
+              <span class="card-tag">Broadcasting &amp; Live Streaming</span>
+              <h4>UGJ-TV Multi-Cam Live Production</h4>
+              <p>Penyutradaraan visual, pengoperasian vMix &amp; OBS Studio, serta koordinasi 9 anggota divisi kreatif untuk siaran langsung kampus dan acara publik.</p>
+              <button class="btn-detail" onclick="openModal('UGJ-TV Multi-Cam Live Production', 'Bertanggung jawab penuh atas alur produksi audiovisual, framing kamera, live switching menggunakan vMix/OBS, serta evaluasi kualitas visual pasca-produksi selama 2,5 tahun.')">Details <i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="card-thumb">
+              <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80" alt="Euphiverse Live" />
+            </div>
+            <div class="card-body">
+              <span class="card-tag">Event Communication &amp; LO</span>
+              <h4>Euphiverse Live Music Festival</h4>
+              <p>Manajemen logistik acara dan Liaison Officer (LO) untuk kebutuhan bintang tamu, mencakup penyusunan rundown, transportasi, hingga area green room.</p>
+              <button class="btn-detail" onclick="openModal('Euphiverse Live Music Festival', 'Menangani komunikasi lintas divisi dan kebutuhan teknis artis/guest star dari kedatangan hingga panggung utama untuk memastikan ketepatan jadwal acara.')">Details <i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="card-thumb">
+              <img src="https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=800&q=80" alt="Video Profil Desa" />
+            </div>
+            <div class="card-body">
+              <span class="card-tag">Documentary &amp; Videography</span>
+              <h4>Video Profil Desa Kedungbokor</h4>
+              <p>Produksi dokumenter profil potensi wilayah untuk program KKN-T 67 UGJ, mulai dari penulisan naskah visual, pengambilan gambar, hingga editing akhir.</p>
+              <button class="btn-detail" onclick="openModal('Video Profil Desa Kedungbokor', 'Mengemas narasi potensi lokal, budaya, dan struktur masyarakat Desa Kedungbokor ke dalam format dokumenter informatif untuk publikasi kelembagaan.')">Details <i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="card-thumb">
+              <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=800&q=80" alt="Studio Srikandi Jawa" />
+            </div>
+            <div class="card-body">
+              <span class="card-tag">Digital Media &amp; Branding</span>
+              <h4>Studio Srikandi Jawa</h4>
+              <p>Inisiatif studio media kreatif independen dengan pilar konten Digital Lab, Visual Lab, Nocturnal News, dan Nocturnal Notes berbasis desain minimalis.</p>
+              <button class="btn-detail" onclick="openModal('Studio Srikandi Jawa', 'Membangun identitas visual dan strategi distribusi konten multi-platform dengan pendekatan estetika bersih (Plus Jakarta Sans) serta layanan produksi live stage.')">Details <i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="card-thumb">
+              <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80" alt="Riset Komunikasi" />
+            </div>
+            <div class="card-body">
+              <span class="card-tag">Communication Research</span>
+              <h4>Kajian Autentisitas Videografi Digital</h4>
+              <p>Penelitian komunikasi mengenai strategi autentisitas visual pada produksi konten videografi komersial di platform media sosial (@alphaworks.id).</p>
+              <button class="btn-detail" onclick="openModal('Kajian Autentisitas Videografi Digital', 'Menganalisis bagaimana elemen sinematografi dan kejujuran narasi visual membangun kepercayaan audiens terhadap brand di era digital.')">Details <i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="card-thumb">
+              <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Editorial Akademik" />
+            </div>
+            <div class="card-body">
+              <span class="card-tag">Editorial &amp; Public Relations</span>
+              <h4>Academic &amp; Institutional Editorial</h4>
+              <p>Penyusunan modul perkuliahan Psikologi Komunikasi &amp; Komunikasi Keluarga, transkripsi riset kualitatif, serta tata kelola dokumen publik.</p>
+              <button class="btn-detail" onclick="openModal('Academic & Institutional Editorial', 'Mendukung penyusunan perangkat pembelajaran komunikasi, penyuntingan naskah ilmiah, serta pengolahan data kualitatif dan kuantitatif.')">Details <i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- TAB 2: CERTIFICATES -->
+      <div class="tab-panel" id="panel-certificates">
+        <div class="cards-grid">
+          <article class="work-card">
+            <div class="card-thumb cert-style">
+              <div class="cert-mockup">
+                <span class="cert-badge">BROADCASTING</span>
+                <h5>Sertifikat Kompetensi Penyiaran &amp; Produksi TV</h5>
+                <p>UGJ-TV &amp; Praktikum Penyiaran FISIP</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <h4>Multi-Camera &amp; Live Switching</h4>
+              <p>Sertifikasi operasional produksi siaran langsung, tata cahaya dasar, dan manajemen lantai studio.</p>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="card-thumb cert-style">
+              <div class="cert-mockup">
+                <span class="cert-badge">COMMUNICATION</span>
+                <h5>Pelatihan Public Relations &amp; MC Protokoler</h5>
+                <p>Ilmu Komunikasi UGJ</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <h4>Public Speaking &amp; Corporate Communication</h4>
+              <p>Kompetensi komunikasi publik, penyusunan siaran pers, dan pembawa acara formal maupun semi-formal.</p>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="card-thumb cert-style">
+              <div class="cert-mockup">
+                <span class="cert-badge">EVENT MANAGEMENT</span>
+                <h5>Certificate of Appreciation — Euphiverse Live</h5>
+                <p>Divisi Logistik &amp; Talent Management</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <h4>Festival Logistics &amp; Artist Liaison</h4>
+              <p>Penghargaan atas kontribusi dalam pengelolaan jadwal dan kebutuhan artis pada festival musik.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- TAB 3: HIGHLIGHTS -->
+      <div class="tab-panel" id="panel-awards">
+        <div class="cards-grid">
+          <article class="work-card">
+            <div class="card-thumb cert-style">
+              <div class="cert-mockup gold">
+                <span class="cert-badge">LEADERSHIP</span>
+                <h5>Koordinator Divisi Kreatif UGJ-TV</h5>
+                <p>Memimpin 9 Anggota Tim Produksi</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <h4>2.5 Tahun Kontribusi Media Kampus</h4>
+              <p>Mengawal standar kualitas visual dan produksi konten kreatif untuk berbagai agenda institusi.</p>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="card-thumb cert-style">
+              <div class="cert-mockup gold">
+                <span class="cert-badge">COMMUNITY</span>
+                <h5>Pengabdian Masyarakat KKN-T 67</h5>
+                <p>Desa Kedungbokor</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <h4>Sutradara &amp; Editor Video Profil Desa</h4>
+              <p>Menghasilkan media publikasi profil desa berbasis audio-visual untuk dokumentasi daerah.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- SCATTERED POLAROID GALLERY -->
+      <div class="polaroid-showcase">
+        <div class="polaroid-stack">
+          <div class="polaroid p1">
+            <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=500&q=80" alt="Camera Setup" />
+            <span>Live Camera Setup</span>
+          </div>
+          <div class="polaroid p2">
+            <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=500&q=80" alt="Switcher Desk" />
+            <span>Switcher &amp; Control Room</span>
+          </div>
+          <div class="polaroid p3">
+            <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=500&q=80" alt="Stage Event" />
+            <span>Event Production</span>
+          </div>
+          <div class="polaroid p4">
+            <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=500&q=80" alt="Public Speaking" />
+            <span>Communication Forum</span>
+          </div>
+          <div class="polaroid p5">
+            <img src="https://images.unsplash.com/photo-1579165466741-7f35e4755660?auto=format&fit=crop&w=500&q=80" alt="Editing Suite" />
+            <span>Post-Production Lab</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CONTACT & COMMENTS SECTION -->
+  <section id="contact" class="contact-section topo-light">
+    <div class="container">
+      <h2 class="section-watermark light">Hubungi Saya</h2>
+
+      <div class="contact-layout">
+        <!-- Left Column: Direct Message Form + Socials -->
+        <div class="contact-left">
+          <div class="box-card">
+            <h3>Hubungi</h3>
+            <p class="box-desc">Ada kebutuhan produksi siaran, kolaborasi konten, atau proyek komunikasi? Langsung kirim pesan di bawah ini!</p>
+
+            <form id="contactForm" class="stack-form">
+              <div class="input-group">
+                <i class="fa-regular fa-user"></i>
+                <input type="text" id="senderName" placeholder="Nama Anda" required />
+              </div>
+              <div class="input-group">
+                <i class="fa-regular fa-envelope"></i>
+                <input type="email" id="senderEmail" placeholder="Email Anda" required />
+              </div>
+              <div class="input-group textarea-group">
+                <i class="fa-regular fa-message"></i>
+                <textarea id="senderMsg" rows="4" placeholder="Pesan Anda..." required></textarea>
+              </div>
+              <button type="submit" class="btn-submit"><i class="fa-regular fa-paper-plane"></i> Kirim Pesan</button>
+            </form>
+          </div>
+
+          <div class="box-card">
+            <h3>Find Me</h3>
+            <div class="social-list">
+              <a href="https://github.com/MuhZainalM" target="_blank" class="social-item">
+                <div class="s-icon gh"><i class="fa-brands fa-github"></i></div>
+                <div>
+                  <strong>GitHub</strong>
+                  <span>@MuhZainalM</span>
+                </div>
+              </a>
+              <a href="https://instagram.com" target="_blank" class="social-item">
+                <div class="s-icon ig"><i class="fa-brands fa-instagram"></i></div>
+                <div>
+                  <strong>Instagram</strong>
+                  <span>@srikandijawa.studio</span>
+                </div>
+              </a>
+              <a href="https://linkedin.com" target="_blank" class="social-item">
+                <div class="s-icon li"><i class="fa-brands fa-linkedin-in"></i></div>
+                <div>
+                  <strong>Let's Connect</strong>
+                  <span>Muhammad Zainal Muttaqin</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Comment Section -->
+        <div class="contact-right">
+          <div class="box-card">
+            <h3><i class="fa-regular fa-comments"></i> Tulis Komentar</h3>
+            <form id="commentForm" class="stack-form">
+              <label class="field-label">Nama <span>*</span></label>
+              <input type="text" id="commentName" class="plain-input" placeholder="Masukkan nama kamu" required />
+
+              <label class="field-label">Pesan <span>*</span></label>
+              <textarea id="commentText" class="plain-input" rows="3" placeholder="Tulis komentar atau feedback kamu di sini..." required></textarea>
+
+              <button type="submit" class="btn-submit"><i class="fa-regular fa-paper-plane"></i> Kirim Komentar</button>
+            </form>
+
+            <div class="comments-feed">
+              <h4><i class="fa-solid fa-comment-dots"></i> Komentar (<span id="commentCount">3</span>)</h4>
+              <div id="commentList" class="comment-list">
+                <!-- Default Comments -->
+                <div class="comment-item">
+                  <div class="c-avatar">R</div>
+                  <div class="c-content">
+                    <div class="c-head">
+                      <strong>Rafi</strong>
+                      <span>Nov 2026</span>
+                    </div>
+                    <p>Keren banget bang portofolionya, transisi dark ke light-nya mulus!</p>
+                  </div>
+                </div>
+                <div class="comment-item">
+                  <div class="c-avatar">D</div>
+                  <div class="c-content">
+                    <div class="c-head">
+                      <strong>Dian A.</strong>
+                      <span>Nov 2026</span>
+                    </div>
+                    <p>Sangat informatif, pengalaman broadcast dan komunikasinya terangkum rapi.</p>
+                  </div>
+                </div>
+                <div class="comment-item">
+                  <div class="c-avatar">A</div>
+                  <div class="c-content">
+                    <div class="c-head">
+                      <strong>Azka</strong>
+                      <span>Nov 2026</span>
+                    </div>
+                    <p>Sukses terus buat project studio dan produksi live streaming-nya!</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <p>© 2026 <strong>Muhammad Zainal Muttaqin</strong>. Built with precision &amp; creativity.</p>
+  </footer>
+
+  <!-- PROJECT DETAIL MODAL -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+      <h3 id="modalTitle">Judul Proyek</h3>
+      <p id="modalDesc">Deskripsi lengkap proyek.</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
