@@ -1,3 +1,23 @@
+// Import Firebase SDK (Versi CDN agar jalan langsung di GitHub Pages)
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { getDatabase, ref, push, onChildAdded } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+// Konfigurasi Firebase Portofolio Zainal
+const firebaseConfig = {
+  apiKey: "AIzaSyACW0DTfTdqeMIRgIMuDzk6dWBjyW8J3nk",
+  authDomain: "portofolio-zainal.firebaseapp.com",
+  databaseURL: "https://portofolio-zainal-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "portofolio-zainal",
+  storageBucket: "portofolio-zainal.firebasestorage.app",
+  messagingSenderId: "819348647736",
+  appId: "1:819348647736:web:07d78130887983e2a9dbcd"
+};
+
+// Inisialisasi Firebase
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+const commentsRef = ref(db, "portfolio_comments");
+
 document.addEventListener("DOMContentLoaded", () => {
   const navItems = document.querySelectorAll(".nav-item");
   const navIndicator = document.getElementById("navIndicator");
@@ -23,14 +43,12 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("scroll", () => {
     const scrollY = window.scrollY;
 
-    // Hero Parallax Effect
     if (scrollY < window.innerHeight) {
       heroBg.style.transform = `translateY(${scrollY * 0.35}px) scale(1.05)`;
       heroTitle.style.transform = `translateY(${scrollY * 0.2}px)`;
       heroTitle.style.opacity = `${1 - scrollY / 650}`;
     }
 
-    // Automatic Dark Mode -> Light Mode when entering Portfolio
     const portfolioTop = portfolioSection.offsetTop - 220;
     if (scrollY >= portfolioTop) {
       document.body.classList.remove("dark-theme");
@@ -40,7 +58,6 @@ document.addEventListener("DOMContentLoaded", () => {
       document.body.classList.add("dark-theme");
     }
 
-    // Update Active Navbar Pill
     let currentIndex = 0;
     sections.forEach((sec, idx) => {
       const top = sec.offsetTop - 260;
@@ -103,7 +120,7 @@ document.addEventListener("DOMContentLoaded", () => {
   );
   revealEls.forEach((el) => observer.observe(el));
 
-  // 6. Contact Form Handler (Mailto / Confirmation)
+  // 6. Contact Form Handler
   const contactForm = document.getElementById("contactForm");
   contactForm.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -116,23 +133,27 @@ document.addEventListener("DOMContentLoaded", () => {
     contactForm.reset();
   });
 
-  // 7. Interactive Comment System (Saved in LocalStorage)
+  // 7. REAL-TIME COMMENT SYSTEM (FIREBASE)
   const commentForm = document.getElementById("commentForm");
   const commentList = document.getElementById("commentList");
   const commentCount = document.getElementById("commentCount");
 
-  const savedComments = JSON.parse(localStorage.getItem("zainal_portfolio_comments") || "[]");
+  function escapeHTML(str) {
+    const div = document.createElement("div");
+    div.textContent = str;
+    return div.innerHTML;
+  }
 
-  function renderComment(name, text, date) {
+  function appendCommentToUI(name, text, date) {
     const item = document.createElement("div");
     item.className = "comment-item";
     const initial = name.charAt(0).toUpperCase();
     item.innerHTML = `
-      <div class="c-avatar">${initial}</div>
+      <div class="c-avatar">${escapeHTML(initial)}</div>
       <div class="c-content">
         <div class="c-head">
           <strong>${escapeHTML(name)}</strong>
-          <span>${date}</span>
+          <span>${escapeHTML(date)}</span>
         </div>
         <p>${escapeHTML(text)}</p>
       </div>
@@ -141,36 +162,45 @@ document.addEventListener("DOMContentLoaded", () => {
     commentCount.textContent = commentList.children.length;
   }
 
-  savedComments.forEach((c) => renderComment(c.name, c.text, c.date));
+  // Dengarkan komentar baru secara real-time dari server
+  onChildAdded(commentsRef, (snapshot) => {
+    const data = snapshot.val();
+    if (data && data.name && data.text) {
+      appendCommentToUI(data.name, data.text, data.date || "Baru saja");
+    }
+  });
 
+  // Kirim komentar baru ke Firebase
   commentForm.addEventListener("submit", (e) => {
     e.preventDefault();
     const name = document.getElementById("commentName").value.trim();
     const text = document.getElementById("commentText").value.trim();
     if (!name || !text) return;
 
-    const date = new Date().toLocaleDateString("id-ID", { month: "short", year: "numeric" });
-    renderComment(name, text, date);
+    const date = new Date().toLocaleDateString("id-ID", {
+      day: "numeric",
+      month: "short",
+      year: "numeric"
+    });
 
-    savedComments.push({ name, text, date });
-    localStorage.setItem("zainal_portfolio_comments", JSON.stringify(savedComments));
+    push(commentsRef, {
+      name: name,
+      text: text,
+      date: date,
+      timestamp: Date.now()
+    });
+
     commentForm.reset();
   });
 });
 
-// Helper & Modal Functions
-function escapeHTML(str) {
-  const div = document.createElement("div");
-  div.textContent = str;
-  return div.innerHTML;
-}
-
-function openModal(title, desc) {
+// Modal Functions
+window.openModal = function(title, desc) {
   document.getElementById("modalTitle").textContent = title;
   document.getElementById("modalDesc").textContent = desc;
   document.getElementById("detailModal").classList.add("show");
-}
+};
 
-function closeModal() {
+window.closeModal = function() {
   document.getElementById("detailModal").classList.remove("show");
-}
+};
