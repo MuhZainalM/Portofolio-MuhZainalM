@@ -120,7 +120,7 @@ document.addEventListener("DOMContentLoaded", () => {
   );
   revealEls.forEach((el) => observer.observe(el));
 
-  // 6. Contact Form Handler
+  // 6. Contact Form Handler (Direct ke WhatsApp)
   const contactForm = document.getElementById("contactForm");
   contactForm.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -128,8 +128,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const email = document.getElementById("senderEmail").value.trim();
     const msg = document.getElementById("senderMsg").value.trim();
 
-    alert(`Terima kasih, ${name}! Pesanmu telah siap dikirim.`);
-    window.location.href = `mailto:zainal@example.com?subject=Portfolio Inquiry from ${encodeURIComponent(name)}&body=${encodeURIComponent(msg + "\n\nFrom: " + email)}`;
+    // Ganti dengan nomor WhatsApp kamu (diawali kode negara 62 tanpa tanda + atau 0)
+    const nomorWA = "6281234567890";
+
+    const teksWA = `Halo Zainal, saya *${name}* (${email}) dari website portofolio.\n\n*Pesan:*\n${msg}`;
+    const urlWA = `https://wa.me/${6285724046942}?text=${encodeURIComponent(teksWA)}`;
+
+    window.open(urlWA, "_blank");
     contactForm.reset();
   });
 
